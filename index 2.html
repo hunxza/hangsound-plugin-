@@ -5,51 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HANGCALL — HANGSOUND</title>
 <style>
-:root{--ink:#1d1410;--paper:rgba(255,246,225,.93);--red:#c92a22;--teal:#0e6b5c;--line:#e2cfa5}
+:root{--ink:#111;--muted:#8a8a8a;--line:#e6e6e6}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{
-  font-family:"Angsana New","AngsanaUPC","Angsana",serif;
-  color:var(--ink);font-size:24px;line-height:1.3;
-  display:flex;justify-content:center;align-items:center;
-  min-height:100vh;padding:24px 16px;
+  background:#fff;color:var(--ink);
+  font-family:system-ui,-apple-system,"Sarabun","Noto Sans Thai",sans-serif;
+  font-size:16px;line-height:1.6;
+  min-height:100vh;display:flex;justify-content:center;align-items:center;padding:32px 20px;
 }
-body::before{
-  content:"";position:fixed;inset:0;z-index:-1;
-  background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55)),url("bg.jpg") center/cover no-repeat;
-}
-.card{
-  width:100%;max-width:440px;background:var(--paper);
-  border:2px solid var(--line);border-radius:20px;padding:30px 26px;
-  box-shadow:0 12px 40px rgba(0,0,0,.5);text-align:center;
-}
-.by{font-size:20px;letter-spacing:.25em;color:#6b4a2c;font-weight:700}
-h1{margin:2px 0 22px;font-size:58px;letter-spacing:.04em;line-height:1}
-.step{margin:14px 0;text-align:left}
-.label{font-size:22px;font-weight:700;margin-bottom:6px}
+.wrap{width:100%;max-width:380px;text-align:center}
+.by{font-size:12px;letter-spacing:.35em;color:var(--muted)}
+h1{margin:8px 0 36px;font-size:40px;font-weight:700;letter-spacing:.06em;line-height:1.1}
+.step{display:flex;align-items:center;gap:14px;margin:14px 0;text-align:left}
+.num{flex:none;width:34px;height:34px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:14px}
 .btn{
-  display:block;width:100%;text-align:center;text-decoration:none;cursor:pointer;
-  font:inherit;font-weight:700;font-size:26px;padding:12px;border-radius:12px;border:0;color:#fff;
+  flex:1;display:block;text-align:center;text-decoration:none;cursor:pointer;
+  font:inherit;font-size:16px;font-weight:600;padding:13px;border-radius:999px;
+  border:1px solid var(--ink);color:var(--ink);background:#fff;
 }
-#follow{background:var(--red)}
-#download{background:var(--teal)}
-#download.locked{opacity:.4;pointer-events:none}
-.step.done .label::after{content:" ✓";color:var(--teal)}
+#download{background:var(--ink);color:#fff}
+#download.locked{background:#fff;color:#bdbdbd;border-color:var(--line);pointer-events:none}
+.step.done .num{background:var(--ink);color:#fff}
+.line{height:1px;background:var(--line);margin:0 0 30px}
 </style>
 </head>
 <body>
-<div class="card">
+<div class="wrap">
   <div class="by">HANGSOUND</div>
   <h1>HANGCALL</h1>
+  <div class="line"></div>
 
   <div class="step" id="s1">
-    <div class="label">1. ติดตาม</div>
+    <div class="num">1</div>
     <!-- ใส่ลิงก์ไอจีตรง href ด้านล่าง -->
     <a class="btn" id="follow" href="https://www.instagram.com/" target="_blank" rel="noopener">ติดตาม</a>
   </div>
 
   <div class="step">
-    <div class="label">2. ดาวน์โหลด</div>
+    <div class="num">2</div>
     <!-- ใส่ลิงก์ไฟล์ตรง href ด้านล่าง -->
     <a class="btn locked" id="download" href="#" download><span id="dltext">ดาวน์โหลด</span></a>
   </div>
