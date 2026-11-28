@@ -1,7 +1,5 @@
+
 <!DOCTYPE html>
-<html lang="th">
-<head>
-<meta ch<!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="utf-8">
@@ -72,103 +70,6 @@ h1{margin:2px 0 22px;font-size:58px;letter-spacing:.04em;line-height:1}
     try{localStorage.setItem('hc_unlocked','1');}catch(e){}
   }
   try{ if(localStorage.getItem('hc_unlocked')==='1'){unlock();return;} }catch(e){}
-  var started=false;
-  follow.addEventListener('click',function(){
-    if(started) return;
-    started=true;
-    var n=WAIT;
-    txt.textContent='กำลังตรวจสอบ… '+n;
-    var t=setInterval(function(){
-      n--;
-      if(n<=0){clearInterval(t);unlock();}
-      else txt.textContent='กำลังตรวจสอบ… '+n;
-    },1000);
-  });
-})();
-</script>
-</body>
-</html>
-arset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ดาวน์โหลดปลั๊กอินฟรี — HANGSOUND</title>
-<meta name="description" content="ปลั๊กอิน Logic Pro ฟรีโดย HANGSOUND ติดตามไอจีเพื่อปลดล็อกลิงก์ดาวน์โหลด">
-<style>
-:root{--bg:#0e0e12;--card:#18181f;--text:#f3f3f6;--muted:#9a9aa8;--accent:#ff4d6d;--line:#2a2a35}
-@media (prefers-color-scheme: light){:root{--bg:#f4f4f7;--card:#fff;--text:#16161c;--muted:#6a6a78;--accent:#e0344f;--line:#e2e2ea}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Sarabun","Noto Sans Thai",sans-serif;line-height:1.6;display:flex;justify-content:center;padding:24px 16px}
-.wrap{width:100%;max-width:480px}
-.brand{letter-spacing:.2em;font-size:13px;color:var(--muted);text-align:center;margin:8px 0 20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
-h1{font-size:26px;margin:0 0 8px;line-height:1.25}
-p{margin:0 0 16px;color:var(--muted)}
-.badge{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:12px}
-.step{display:flex;gap:12px;align-items:flex-start;margin:18px 0}
-.num{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700}
-.step.done .num{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700;padding:14px;border-radius:12px;background:var(--accent);color:#fff}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-.btn[disabled],.btn.locked{opacity:.4;pointer-events:none}
-.note{font-size:13px;color:var(--muted);margin-top:10px}
-ul{margin:0;padding-left:20px;color:var(--muted);font-size:14px}
-.install{margin-top:20px;font-size:14px}
-code{background:var(--bg);padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
-footer{text-align:center;font-size:12px;color:var(--muted);margin-top:20px}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <div class="brand">HANGSOUND</div>
-  <div class="card">
-    <span class="badge">FREE</span>
-    <h1>ชื่อปลั๊กอินของคุณ</h1>
-    <p>ปลั๊กอิน AU สำหรับ Logic Pro (macOS) พัฒนาโดย HANGSOUND ใช้ฟรี ปลดล็อกโดยการติดตามไอจี</p>
-
-    <div class="step" id="s1">
-      <div class="num">1</div>
-      <div style="flex:1">
-        <a class="btn" id="follow" href="https://www.instagram.com/hanxpond.ch4mg?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw==/" target="_blank" rel="noopener">ติดตาม @HANXPOND.CH4MG</a>
-        <div class="note">กดแล้วจะเปิดไอจีในแท็บใหม่ กดติดตามแล้วกลับมาหน้านี้</div>
-      </div>
-    </div>
-
-    <div class="step" id="s2">
-      <div class="num">2</div>
-      <div style="flex:1">
-        <a class="btn locked" id="download" href="https://drive.google.com/drive/folders/15ebdCGLBH2R1MxkHqpuT-8GVXrOtXlCG?usp=sharing" download>
-          <span id="dltext">ดาวน์โหลด (ติดตามก่อน)</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="install">
-      <strong>วิธีติดตั้ง</strong>
-      <ul>
-        <li>แตกไฟล์ .zip</li>
-        <li>ย้ายไฟล์ <code>.component</code> ไปที่ <code>~/Library/Audio/Plug-Ins/Components/</code></li>
-        <li>เปิด Logic Pro แล้วให้สแกนปลั๊กอินใหม่</li>
-        <li>ถ้าเครื่องเตือนว่าเปิดไม่ได้: คลิกขวาที่ไฟล์ → เปิด</li>
-      </ul>
-    </div>
-    <p class="note">ใช้ฟรี ห้ามขายต่อหรือแจกจ่ายซ้ำ</p>
-  </div>
-  <footer>© HANGSOUND</footer>
-</div>
-
-<script>
-(function(){
-  var follow=document.getElementById('follow');
-  var dl=document.getElementById('download');
-  var txt=document.getElementById('dltext');
-  var s1=document.getElementById('s1');
-  var WAIT=8;
-  function unlock(){
-    dl.classList.remove('locked');
-    txt.textContent='ดาวน์โหลดปลั๊กอิน';
-    s1.classList.add('done');
-    try{localStorage.setItem('hs_unlocked','1');}catch(e){}
-  }
-  try{ if(localStorage.getItem('hs_unlocked')==='1'){unlock();return;} }catch(e){}
   var started=false;
   follow.addEventListener('click',function(){
     if(started) return;
